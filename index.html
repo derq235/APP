@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GenAIPro Voice & Video Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">GenAIPro</p>
+          <h1>Script-to-Voice + Video Pipeline</h1>
+          <p class="subtitle">
+            Paste multiple scripts, generate Gemini prompts, then create TTS audio and Veo videos in
+            one run.
+          </p>
+        </div>
+        <div class="status-card" aria-live="polite">
+          <p class="status-label">Current status</p>
+          <p id="globalStatus" class="status-value">Waiting for input.</p>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <h2>1) API setup</h2>
+          <label class="field">
+            <span>GenAIPro base URL</span>
+            <input type="url" id="genaiBaseUrl" value="https://genaipro.vn/api/v1" />
+          </label>
+          <label class="field">
+            <span>GenAIPro JWT token</span>
+            <input type="password" id="genaiToken" placeholder="Bearer token" />
+          </label>
+          <label class="field">
+            <span>Gemini API key (free trial)</span>
+            <input type="password" id="geminiKey" placeholder="AIza..." />
+          </label>
+          <div class="field-group">
+            <label class="field">
+              <span>Voice ID</span>
+              <input type="text" id="voiceId" placeholder="uju3wxzG5OhpWcoi3SMy" />
+            </label>
+            <label class="field">
+              <span>Voice model</span>
+              <select id="voiceModel">
+                <option value="eleven_multilingual_v2">eleven_multilingual_v2</option>
+                <option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option>
+                <option value="eleven_flash_v2_5">eleven_flash_v2_5</option>
+                <option value="eleven_v3">eleven_v3</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Callback URL (optional)</span>
+            <input type="url" id="callbackUrl" placeholder="https://your-domain.com/webhook" />
+          </label>
+          <div class="field-group">
+            <label class="field">
+              <span>Video aspect ratio</span>
+              <select id="aspectRatio">
+                <option value="VIDEO_ASPECT_RATIO_LANDSCAPE">Landscape (16:9)</option>
+                <option value="VIDEO_ASPECT_RATIO_PORTRAIT">Portrait (9:16)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Videos per script</span>
+              <input type="number" id="videoCount" min="1" max="4" value="1" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>2) Scripts</h2>
+          <label class="field">
+            <span>Scripts (one per line)</span>
+            <textarea
+              id="scripts"
+              rows="10"
+              placeholder="Scene 1 script...&#10;Scene 2 script..."
+            ></textarea>
+          </label>
+          <label class="field">
+            <span>Gemini prompt instruction</span>
+            <textarea
+              id="promptInstruction"
+              rows="4"
+              placeholder="Convert each script into a cinematic video prompt with visual details."
+            >Convert each script into a cinematic video prompt with visual details, camera movement, lighting, and mood. Keep it under 60 words.</textarea>
+          </label>
+          <div class="actions">
+            <button id="runPipeline">Generate voice + video</button>
+            <button id="resetResults" class="ghost">Reset</button>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel results">
+        <div class="results-header">
+          <h2>3) Results</h2>
+          <p class="hint">Each script will show the generated prompt, TTS task, and video output.</p>
+        </div>
+        <div id="results"></div>
+      </section>
+
+      <section class="panel results">
+        <div class="results-header">
+          <h2>4) Final output bundle</h2>
+          <p class="hint">Collect audio + video links for every script.</p>
+        </div>
+        <div class="actions">
+          <button id="copySummary" class="ghost">Copy summary JSON</button>
+        </div>
+        <ul id="summaryList" class="summary-list"></ul>
+      </section>
+    </div>
+
+    <template id="resultTemplate">
+      <article class="result-card">
+        <div class="result-head">
+          <div>
+            <p class="result-title">Script</p>
+            <p class="result-script"></p>
+          </div>
+          <span class="pill status-pill">Queued</span>
+        </div>
+        <div class="result-body">
+          <div>
+            <p class="result-label">Gemini prompt</p>
+            <p class="result-prompt"></p>
+          </div>
+          <div class="result-grid">
+            <div>
+              <p class="result-label">TTS task</p>
+              <p class="result-tts"></p>
+            </div>
+            <div>
+              <p class="result-label">Video</p>
+              <p class="result-video"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
